@@ -33,3 +33,7 @@ bundle config set --local path vendor/bundle
 bundle install
 bundle exec jekyll serve   # http://localhost:4000
 ```
+
+## credits
+
+fallback font: [Comic Neue](https://github.com/crozynski/comicneue), SIL Open Font License.
