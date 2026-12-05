@@ -21,10 +21,19 @@ layout: default
     {%- assign details = page.ctf | default: page.cve -%}
     {%- if details %}
     <dl class="details">
-      {%- for f in details %}{% if f[1] %}
+      {%- for f in details %}{% unless f[0] == 'foothold' or f[0] == 'privesc' %}{% if f[1] %}
       <div><dt>{{ f[0] | capitalize }}</dt><dd>{{ f[1] }}</dd></div>
-      {%- endif %}{% endfor %}
+      {%- endif %}{% endunless %}{% endfor %}
     </dl>
+    {%- if page.ctf.foothold or page.ctf.privesc %}
+    <details class="path-overview">
+      <summary>Path overview</summary>
+      <dl class="details">
+        {%- if page.ctf.foothold %}<div><dt>Foothold</dt><dd>{{ page.ctf.foothold }}</dd></div>{% endif %}
+        {%- if page.ctf.privesc %}<div><dt>Privesc</dt><dd>{{ page.ctf.privesc }}</dd></div>{% endif %}
+      </dl>
+    </details>
+    {%- endif %}
     {%- endif %}
   </header>
 
