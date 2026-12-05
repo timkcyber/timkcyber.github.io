@@ -32,5 +32,14 @@ permalink: /cves/
 {%- if cve_posts and cve_posts.size > 0 %}
 {% include post-list.html posts=cve_posts %}
 {%- elsif site.data.cves.first == nil %}
-<p class="empty">No posts yet.</p>
+<h2 class="list-heading">Status</h2>
+<p>No public disclosures yet. Vulnerability research is ongoing, and findings will be listed here once coordinated disclosure with the affected vendor is complete.</p>
 {%- endif %}
+
+<h2 class="list-heading">Disclosure process</h2>
+<ol class="steps">
+  <li><strong>Report.</strong> Findings are reported privately to the vendor with technical details and a proof of concept.</li>
+  <li><strong>Coordinate.</strong> The vendor is given a reasonable window to confirm and remediate the issue.</li>
+  <li><strong>Assign.</strong> A CVE ID is requested through the vendor or an appropriate CVE Numbering Authority.</li>
+  <li><strong>Publish.</strong> A full writeup is published here after a fix is released or the disclosure deadline has passed.</li>
+</ol>
