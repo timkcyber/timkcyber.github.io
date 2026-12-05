@@ -16,7 +16,7 @@ permalink: /cves/
       <td class="mono">{% if c.writeup %}<a href="{{ c.writeup | relative_url }}">{{ c.id }}</a>{% elsif c.advisory %}<a href="{{ c.advisory }}">{{ c.id }}</a>{% else %}{{ c.id }}{% endif %}</td>
       <td>{{ c.product }}</td>
       <td>{{ c.type }}</td>
-      <td class="mono">{{ c.cvss | default: "&mdash;" }}</td>
+      <td class="mono">{{ c.cvss | default: "-" }}</td>
       <td>{{ c.status | capitalize }}</td>
     </tr>
   {%- endfor %}
