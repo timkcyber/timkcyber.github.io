@@ -4,8 +4,9 @@ title: CVEs
 permalink: /cves/
 ---
 <h1>CVEs</h1>
-<p class="lede">Vulnerabilities identified and reported through coordinated disclosure. Technical details are published only after a fix is available or the disclosure deadline has passed.</p>
+<p class="lede">Vulnerabilities found and reported through coordinated disclosure. Details are published once a fix is available.</p>
 
+{%- assign cve_posts = site.categories.cve %}
 {%- if site.data.cves.first %}
 <div class="table-wrap">
 <table>
@@ -23,9 +24,13 @@ permalink: /cves/
   </tbody>
 </table>
 </div>
-{%- else %}
-<p class="empty">No disclosures published yet.</p>
+{%- if cve_posts and cve_posts.size > 0 %}
+<h2 class="list-heading">Posts</h2>
+{%- endif %}
 {%- endif %}
 
-<h2 class="list-heading">Writeups</h2>
-{% include post-list.html posts=site.categories.cve %}
+{%- if cve_posts and cve_posts.size > 0 %}
+{% include post-list.html posts=cve_posts %}
+{%- elsif site.data.cves.first == nil %}
+<p class="empty">No posts yet.</p>
+{%- endif %}
