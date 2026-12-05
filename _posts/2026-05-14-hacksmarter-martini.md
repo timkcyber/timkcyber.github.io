@@ -8,9 +8,10 @@ ctf:
   os: Active Directory
   foothold: guest SMB share leaking cleartext credentials
   privesc: Kerberoast then password reuse to a tier-0 admin account
+summary: >-
+  An internal black box engagement against the "Martini Bars" domain controller. Guest access to SMB exposes a readable share containing cleartext credentials for mprice. Those credentials enable a Kerberoast attack against ATHENA_SVC, whose cracked password turns out to be reused by the tier-0 admin account athena.t0. With administrative access we run secretsdump to dump domain secrets, including the krbtgt hash.
 ---
 
-An internal black box engagement against the "Martini Bars" domain controller. Guest access to SMB exposes a readable share containing cleartext credentials for mprice. Those credentials enable a Kerberoast attack against ATHENA_SVC, whose cracked password turns out to be reused by the tier-0 admin account athena.t0. With administrative access we run secretsdump to dump domain secrets, including the krbtgt hash.
 
 * TOC
 {:toc}

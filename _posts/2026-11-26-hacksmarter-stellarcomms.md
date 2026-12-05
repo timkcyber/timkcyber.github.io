@@ -8,9 +8,10 @@ ctf:
   os: Active Directory
   foothold: junior.analyst DACL abuse to ops.controller
   privesc: gMSA read into DCSync as satlink-service$
+summary: >-
+  Starting from a foothold as `junior.analyst`, we abuse a chain of DACL misconfigurations mapped out in BloodHound to walk across the domain. WriteOwner and GenericAll over a group let us force a password reset on `ops.controller`, whose desktop holds Firefox credentials for `astro.researcher`. From there we abuse rights over `eng.payload`, read a gMSA password for `satlink-service$`, and use its DCSync privilege to dump the domain and log in as Domain Administrator.
 ---
 
-Starting from a foothold as `junior.analyst`, we abuse a chain of DACL misconfigurations mapped out in BloodHound to walk across the domain. WriteOwner and GenericAll over a group let us force a password reset on `ops.controller`, whose desktop holds Firefox credentials for `astro.researcher`. From there we abuse rights over `eng.payload`, read a gMSA password for `satlink-service$`, and use its DCSync privilege to dump the domain and log in as Domain Administrator.
 
 * TOC
 {:toc}

@@ -8,9 +8,10 @@ ctf:
   os: Active Directory
   foothold: AS-REP roasting a pre-auth-disabled account
   privesc: AD CS ESC8 NTLM relay to a DC certificate, then DCSync
+summary: >-
+  A black box assessment against the shadow.gate domain. Null SMB authentication leaks the user list, and AS-REP roasting recovers jtrueblood's password. A WRITE permission over bbrown enables a targeted Kerberoast, and bbrown can read the AD CS share. The certificate authority is vulnerable to ESC8, so we coerce the domain controller with PetitPotam and relay the authentication to the CA web enrollment endpoint to obtain a certificate for DC01. That certificate yields the DC01$ hash, which we use to DCSync the domain.
 ---
 
-A black box assessment against the shadow.gate domain. Null SMB authentication leaks the user list, and AS-REP roasting recovers jtrueblood's password. A WRITE permission over bbrown enables a targeted Kerberoast, and bbrown can read the AD CS share. The certificate authority is vulnerable to ESC8, so we coerce the domain controller with PetitPotam and relay the authentication to the CA web enrollment endpoint to obtain a certificate for DC01. That certificate yields the DC01$ hash, which we use to DCSync the domain.
 
 * TOC
 {:toc}

@@ -25,15 +25,21 @@ layout: default
       <div><dt>{{ f[0] | capitalize }}</dt><dd>{{ f[1] }}</dd></div>
       {%- endif %}{% endunless %}{% endfor %}
     </dl>
+    {%- endif %}
+    {%- if page.summary %}
+    <details class="disclose">
+      <summary>Summary</summary>
+      <div class="disclose-body">{{ page.summary | markdownify }}</div>
+    </details>
+    {%- endif %}
     {%- if page.ctf.foothold or page.ctf.privesc %}
-    <details class="path-overview">
+    <details class="disclose">
       <summary>Path overview</summary>
       <dl class="details">
         {%- if page.ctf.foothold %}<div><dt>Foothold</dt><dd>{{ page.ctf.foothold }}</dd></div>{% endif %}
         {%- if page.ctf.privesc %}<div><dt>Privesc</dt><dd>{{ page.ctf.privesc }}</dd></div>{% endif %}
       </dl>
     </details>
-    {%- endif %}
     {%- endif %}
   </header>
 

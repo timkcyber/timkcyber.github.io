@@ -8,10 +8,11 @@ ctf:
   os: Web
   foothold: API endpoint leaks user credentials, 2FA brute-forced
   privesc: SSTI remote code execution as admin
+summary: >-
+  A Flask/Werkzeug portal exposes an API endpoint that leaks the full user table, including credentials and a 2FA code. After brute-forcing the admin account's four-digit 2FA, we log in as administrator and find server-side template injection in several input fields, which gives remote code execution and the root flag.
 ---
 
 {% raw %}
-A Flask/Werkzeug portal exposes an API endpoint that leaks the full user table, including credentials and a 2FA code. After brute-forcing the admin account's four-digit 2FA, we log in as administrator and find server-side template injection in several input fields, which gives remote code execution and the root flag.
 
 * TOC
 {:toc}

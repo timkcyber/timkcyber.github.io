@@ -8,9 +8,10 @@ ctf:
   os: Active Directory
   foothold: assumed breach as faraday, Kerberoast of alt.svc
   privesc: AD CS ESC1 chained to Domain Admin
+summary: >-
+  An assumed-breach engagement starting with a standard domain user. Kerberoasting recovers a service account, which has control over a chain of accounts leading to an AD CS certificate template vulnerable to ESC1. We abuse GenericAll and GenericWrite to pivot through the chain, grab a Shadow Credentials NT hash, then request a certificate as Administrator and authenticate as Domain Admin.
 ---
 
-An assumed-breach engagement starting with a standard domain user. Kerberoasting recovers a service account, which has control over a chain of accounts leading to an AD CS certificate template vulnerable to ESC1. We abuse GenericAll and GenericWrite to pivot through the chain, grab a Shadow Credentials NT hash, then request a certificate as Administrator and authenticate as Domain Admin.
 
 * TOC
 {:toc}

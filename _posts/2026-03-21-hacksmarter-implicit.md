@@ -7,9 +7,10 @@ ctf:
   machine: Implicit
   os: Web
   foothold: OAuth implicit-grant authentication bypass to impersonate administrator
+summary: >-
+  Implicit is a web challenge built around a new "HackSmarter ID" single sign-on using an OAuth-style implicit grant flow. The goal is to log in as the `administrator` user. The implicit flow returns a token to the client but never binds that token to the username the client submits, so proxying the auth request and swapping the username while keeping a valid token logs us in as the administrator. We finish by reviewing the server code and patching the flaw.
 ---
 
-Implicit is a web challenge built around a new "HackSmarter ID" single sign-on using an OAuth-style implicit grant flow. The goal is to log in as the `administrator` user. The implicit flow returns a token to the client but never binds that token to the username the client submits, so proxying the auth request and swapping the username while keeping a valid token logs us in as the administrator. We finish by reviewing the server code and patching the flaw.
 
 * TOC
 {:toc}

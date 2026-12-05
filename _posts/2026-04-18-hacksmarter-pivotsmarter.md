@@ -7,9 +7,10 @@ ctf:
   machine: PivotSmarter
   os: Windows
   foothold: ligolo-ng pivot through a compromised Windows server
+summary: >-
+  We already hold credentials for an internal web server, but our attack machine cannot reach it directly. Using an already compromised Windows server as a jump host, we build a ligolo-ng tunnel into the internal network, reach the web server, log in with the provided credentials, and retrieve the final flag.
 ---
 
-We already hold credentials for an internal web server, but our attack machine cannot reach it directly. Using an already compromised Windows server as a jump host, we build a ligolo-ng tunnel into the internal network, reach the web server, log in with the provided credentials, and retrieve the final flag.
 
 * TOC
 {:toc}

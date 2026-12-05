@@ -8,9 +8,10 @@ ctf:
   os: Linux
   foothold: SNMPv3 credential spray
   privesc: CVE-2025-32463 (sudo chroot)
+summary: >-
+  Anonymous FTP leaks a breach notice pointing to a list of exposed passwords. Spraying those against SNMPv3 with usernames from the company website exposes an SSH password in the SNMP tree, and a vulnerable sudo version (CVE-2025-32463) gives root.
 ---
 
-Anonymous FTP leaks a breach notice pointing to a list of exposed passwords. Spraying those against SNMPv3 with usernames from the company website exposes an SSH password in the SNMP tree, and a vulnerable sudo version (CVE-2025-32463) gives root.
 
 * TOC
 {:toc}

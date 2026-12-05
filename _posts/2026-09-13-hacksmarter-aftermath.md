@@ -8,9 +8,10 @@ ctf:
   os: Linux
   foothold: Roundcube RCE (CVE-2025-49113) after credential spraying
   privesc: sudo apt-get GTFOBins
+summary: >-
+  A leaked list of names and passwords from DeHashed is validated against the target by enumerating SMTP users with smtp-user-enum and then spraying Roundcube webmail, giving valid credentials for maria. The exposed Roundcube version is vulnerable to CVE-2025-49113, an authenticated PHP object deserialization bug that yields remote code execution. From the www-data shell, sudo rights on apt-get provide a trivial root escalation via GTFOBins.
 ---
 
-A leaked list of names and passwords from DeHashed is validated against the target by enumerating SMTP users with smtp-user-enum and then spraying Roundcube webmail, giving valid credentials for maria. The exposed Roundcube version is vulnerable to CVE-2025-49113, an authenticated PHP object deserialization bug that yields remote code execution. From the www-data shell, sudo rights on apt-get provide a trivial root escalation via GTFOBins.
 
 * TOC
 {:toc}

@@ -8,9 +8,10 @@ ctf:
   os: Active Directory
   foothold: Layer-2 Responder NetNTLMv2 capture and offline crack
   privesc: captured account is a Domain Admin
+summary: >-
+  An internal assessment of the vml.local domain for the Vane & Merritt law firm, starting with network access only. The VPN hands out a Layer-2 interface, which makes LLMNR/NBT-NS poisoning with Responder viable. A captured NetNTLMv2 hash for svc_backup cracks against a modern breach wordlist, and svc_backup turns out to be a Domain Admin, giving full domain compromise.
 ---
 
-An internal assessment of the vml.local domain for the Vane & Merritt law firm, starting with network access only. The VPN hands out a Layer-2 interface, which makes LLMNR/NBT-NS poisoning with Responder viable. A captured NetNTLMv2 hash for svc_backup cracks against a modern breach wordlist, and svc_backup turns out to be a Domain Admin, giving full domain compromise.
 
 * TOC
 {:toc}

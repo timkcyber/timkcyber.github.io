@@ -8,9 +8,10 @@ ctf:
   os: Active Directory
   foothold: blind XSS and IDOR on the external web app
   privesc: Backup Operators DC hive dump and pass-the-hash to Domain Admin
+summary: >-
+  BitStream is a cloud storage provider with a segmented Active Directory environment (bitstream.hsm). This range chains a full compromise of that environment: a blind XSS and IDOR flaw on the external web app yields SQL credentials, an MSSQL server gives code execution and then SYSTEM via GodPotato, credential dumping and Kerberoasting move us laterally across a workstation, DPAPI decryption of saved Edge passwords recovers another user, and an ACL abuse plus a hardcoded backup-service credential finally lands Domain Admin through the Backup Operators group.
 ---
 
-BitStream is a cloud storage provider with a segmented Active Directory environment (bitstream.hsm). This range chains a full compromise of that environment: a blind XSS and IDOR flaw on the external web app yields SQL credentials, an MSSQL server gives code execution and then SYSTEM via GodPotato, credential dumping and Kerberoasting move us laterally across a workstation, DPAPI decryption of saved Edge passwords recovers another user, and an ACL abuse plus a hardcoded backup-service credential finally lands Domain Admin through the Backup Operators group.
 
 * TOC
 {:toc}
