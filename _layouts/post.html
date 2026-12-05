@@ -32,13 +32,31 @@ layout: default
       <div class="disclose-body">{{ page.summary | markdownify }}</div>
     </details>
     {%- endif %}
-    {%- if page.ctf.foothold or page.ctf.privesc %}
+    {%- assign has_path = false -%}
+    {%- if page.ctf.foothold or page.ctf.privesc or page.summary -%}{%- assign has_path = true -%}{%- endif -%}
+    {%- if has_path %}
+    <hr class="disclose-sep">
     <details class="disclose">
       <summary>Path overview</summary>
+      {%- if page.ctf.foothold or page.ctf.privesc %}
       <dl class="details">
         {%- if page.ctf.foothold %}<div><dt>Foothold</dt><dd>{{ page.ctf.foothold }}</dd></div>{% endif %}
         {%- if page.ctf.privesc %}<div><dt>Privesc</dt><dd>{{ page.ctf.privesc }}</dd></div>{% endif %}
       </dl>
+      {%- endif %}
+      {%- assign chunks = content | split: '<h2 id="' -%}
+      {%- if chunks.size > 1 %}
+      <ol class="toc">
+        {%- for c in chunks offset:1 -%}
+          {%- assign id = c | split: '"' | first -%}
+          {%- assign after = c | split: '">' -%}
+          {%- assign title = after[1] | split: '</h2>' | first | strip_html | strip -%}
+          {%- unless title == 'References' %}
+        <li><a href="#{{ id }}">{{ title }}</a></li>
+          {%- endunless -%}
+        {%- endfor %}
+      </ol>
+      {%- endif %}
     </details>
     {%- endif %}
   </header>

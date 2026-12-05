@@ -14,8 +14,6 @@ summary: >-
 
 {% raw %}
 
-* TOC
-{:toc}
 
 ## Recon
 

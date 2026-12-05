@@ -11,7 +11,7 @@ Security research, CTF writeups and vulnerability disclosures. Live at https://t
 2. Write in Markdown. Images go in `assets/img/`: `![description](/assets/img/file.png)`
 3. Commit and push. GitHub rebuilds the site in about a minute.
 
-Tags in a post's front matter are indexed on the Archive page. Add `last_modified_at: YYYY-MM-DD` to a post to show an "Updated" date. Remove the `* TOC {:toc}` lines from short posts that don't need a table of contents.
+Tags in a post's front matter are indexed on the Archive page. Add `last_modified_at: YYYY-MM-DD` to show an "Updated" date. For CTF posts, fill in `summary`, `foothold` and `privesc` in the front matter: the layout renders the Summary and Path overview dropdowns and builds the step list from your `##` headings automatically.
 
 ## Other files
 

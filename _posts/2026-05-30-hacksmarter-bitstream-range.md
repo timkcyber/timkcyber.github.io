@@ -13,8 +13,6 @@ summary: >-
 ---
 
 
-* TOC
-{:toc}
 
 ## Attack path overview
 

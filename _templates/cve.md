@@ -13,8 +13,6 @@ cve:
 
 One-paragraph summary of the issue and its impact.
 
-* TOC
-{:toc}
 
 ## Summary
 
