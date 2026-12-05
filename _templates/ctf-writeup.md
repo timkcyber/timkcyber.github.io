@@ -1,5 +1,5 @@
 ---
-title: "challenge name: one-line hook"
+title: "EventName 2027: challenge-name"
 categories: ctf
 tags: [pwn]
 ctf:
@@ -10,24 +10,25 @@ ctf:
   difficulty: medium
 ---
 
-## the challenge
+Summary of the challenge and the technique used, in one or two sentences.
 
-what you were given (files, description, remote).
+* TOC
+{:toc}
 
-## recon
+## Challenge
 
-first look: `file`, `checksec`, poking around.
+Description and provided files.
 
-## the bug
+## Analysis
 
-## exploit
+## Exploitation
 
 ```python
 # solve.py
 ```
 
-## flag
+## Flag
 
 `flag{...}`
 
-## takeaways
+## Lessons learned

@@ -1,13 +1,18 @@
 ---
-title: "topic: what i wanted to figure out"
+title: "Topic"
 categories: research
 tags: [linux]
 ---
 
-## why i looked into this
+One-paragraph summary of what this covers and why.
 
-## what i found
+* TOC
+{:toc}
 
-## how to try it yourself
+## Background
 
-## references
+## Findings
+
+## Reproduction
+
+## References

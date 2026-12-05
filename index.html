@@ -1,13 +1,13 @@
 ---
 layout: default
 ---
-<aside class="sticky currently"><strong>currently:</strong> {{ site.currently }}</aside>
+<section class="intro">
+  <p>Security research, CTF writeups and vulnerability disclosures. Notes are written for future reference and kept up to date where practical.</p>
+</section>
 
-<p class="hello">
-  hi, i'm tim. this is my notebook: ctf writeups, vulnerability research,
-  and the occasional cve. most of it is me poking at things until they do
-  something they shouldn't, then writing down how.
-</p>
-
-<h2 class="section">latest entries</h2>
-{% include post-list.html posts=site.posts empty="the notebook is empty. first entry coming soon." %}
+<h2 class="list-heading">Recent posts</h2>
+{%- assign recent = site.posts | slice: 0, 15 %}
+{% include post-list.html posts=recent show_category=true %}
+{%- if site.posts.size > 15 %}
+<p class="more"><a href="{{ '/archive/' | relative_url }}">All posts &rarr;</a></p>
+{%- endif %}

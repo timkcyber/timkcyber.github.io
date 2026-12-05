@@ -1,28 +1,26 @@
 ---
 layout: page
-title: about
+title: About
 permalink: /about/
 ---
 
-hi, i'm **tim**. i do offensive security for fun and (hopefully) profit: ctfs,
-bug hunting, and digging into how things actually work underneath.
+I'm Tim. I work in offensive security, with a focus on CTF competitions, vulnerability research and responsible disclosure. This site collects my writeups and research notes for future reference.
 
-## what's here
+## Contents
 
-- **[ctf writeups](/ctf/)**: how i solved challenges, posted after events close
-- **[research](/research/)**: longer notes on tools, techniques and rabbit holes
-- **[cves](/cves/)**: vulnerabilities i've found and disclosed
+- [CTF Writeups](/ctf/): challenge solutions, published after events close
+- [Research](/research/): notes on techniques and tooling
+- [CVEs](/cves/): disclosed vulnerabilities and their writeups
 
-## other stuff i've made
+## Projects
 
-- [ctf_exploits](https://github.com/0xsaturnCS/ctf_exploits): scripts and payloads written during ctfs
-- [NullSector](https://github.com/0xsaturnCS/NullSector): an internal pentesting container
+- [ctf_exploits](https://github.com/0xsaturnCS/ctf_exploits): scripts and payloads developed during CTFs
+- [NullSector](https://github.com/0xsaturnCS/NullSector): an internal penetration testing container
 
-## ground rules
+## Disclosure policy
 
-> everything on this site is for learning and authorized testing. vulnerabilities
-> are disclosed to vendors first and only written up after a fix or the
-> disclosure deadline.
+All testing is performed on systems I own, CTF infrastructure, or targets where I have explicit authorization. Vulnerabilities are reported to the vendor first and published only after a fix is released or the agreed disclosure deadline has passed.
 
-if you're a vendor and something here concerns you, or you just want to say hi,
-find me on [github](https://github.com/0xsaturnCS).
+## Contact
+
+[GitHub](https://github.com/0xsaturnCS)

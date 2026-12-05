@@ -1,29 +1,28 @@
 ---
 layout: default
 ---
+{%- assign cat = page.categories.first -%}
+{%- assign section = site.data.nav | where: "section", cat | first -%}
 <article class="post">
-  <header class="post-head">
-    <p class="meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
-      {% include stamp.html cat=page.categories.first %}
-      {%- if page.tags.size > 0 %}
-      <span class="tags">{% for t in page.tags %}#{{ t }} {% endfor %}</span>
-      {%- endif %}
+  <header class="post-header">
+    <p class="crumbs">
+      <a href="{{ '/' | relative_url }}">Home</a>
+      {%- if section %} / <a href="{{ section.url | relative_url }}">{{ section.name }}</a>{% endif %}
     </p>
     <h1>{{ page.title }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      {%- if page.last_modified_at %} &middot; Updated {{ page.last_modified_at | date: "%B %-d, %Y" }}{% endif %}
+      {%- if page.tags.size > 0 %} &middot;
+        {% for t in page.tags %}<a class="tag" href="{{ '/archive/' | relative_url }}#{{ t | slugify }}">{{ t }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}
+      {%- endif %}
+    </p>
 
-    {%- if page.ctf %}
-    <dl class="card card-ctf">
-      {%- for f in page.ctf %}{% if f[1] %}
-      <div><dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd></div>
-      {%- endif %}{% endfor %}
-    </dl>
-    {%- endif %}
-
-    {%- if page.cve %}
-    <dl class="card card-cve">
-      {%- for f in page.cve %}{% if f[1] %}
-      <div><dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd></div>
+    {%- assign details = page.ctf | default: page.cve -%}
+    {%- if details %}
+    <dl class="details">
+      {%- for f in details %}{% if f[1] %}
+      <div><dt>{{ f[0] | capitalize }}</dt><dd>{{ f[1] }}</dd></div>
       {%- endif %}{% endfor %}
     </dl>
     {%- endif %}
@@ -33,12 +32,12 @@ layout: default
     {{ content }}
   </div>
 
-  <nav class="pager">
+  <nav class="post-nav" aria-label="More posts">
     {%- if page.previous %}
-    <a class="prev" href="{{ page.previous.url | relative_url }}">&larr; {{ page.previous.title }}</a>
+    <a class="prev" href="{{ page.previous.url | relative_url }}"><span>Previous</span>{{ page.previous.title }}</a>
     {%- endif %}
     {%- if page.next %}
-    <a class="next" href="{{ page.next.url | relative_url }}">{{ page.next.title }} &rarr;</a>
+    <a class="next" href="{{ page.next.url | relative_url }}"><span>Next</span>{{ page.next.title }}</a>
     {%- endif %}
   </nav>
 </article>

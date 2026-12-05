@@ -6,37 +6,33 @@
   <meta name="color-scheme" content="light dark">
   {% seo %}
   {% feed_meta %}
-  <link rel="icon" href="{{ '/assets/saturn.svg' | relative_url }}" type="image/svg+xml">
-  <link rel="preload" href="{{ '/assets/fonts/ComicNeue-Regular.ttf' | relative_url }}" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="{{ '/assets/css/notebook.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 </head>
 <body>
-  <a class="skip" href="#main">skip to content</a>
-  <div class="page">
-    <nav class="tabs" aria-label="sections">
-      {%- for t in site.data.tabs -%}
-        {%- assign active = false -%}
-        {%- if page.url == t.url -%}{%- assign active = true -%}{%- endif -%}
-        {%- if t.section and page.categories contains t.section -%}{%- assign active = true -%}{%- endif -%}
-        <a href="{{ t.url | relative_url }}" style="--c: var(--tab-{{ t.color }})"{% if active %} aria-current="page"{% endif %}>{{ t.name }}</a>
-      {%- endfor -%}
-    </nav>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <nav class="site-nav" aria-label="Main">
+        {%- for n in site.data.nav -%}
+          {%- assign active = false -%}
+          {%- if page.url == n.url -%}{%- assign active = true -%}{%- endif -%}
+          {%- if n.section and page.categories contains n.section -%}{%- assign active = true -%}{%- endif -%}
+          <a href="{{ n.url | relative_url }}"{% if active %} aria-current="page"{% endif %}>{{ n.name }}</a>
+        {%- endfor -%}
+      </nav>
+    </div>
+  </header>
 
-    <header class="masthead">
-      <a class="brand" href="{{ '/' | relative_url }}">{% include saturn.svg %}<span>{{ site.title }}</span></a>
-      <p class="tagline">{{ site.tagline }}</p>
-    </header>
+  <main id="main" class="wrap">
+    {{ content }}
+  </main>
 
-    <main id="main">
-      {{ content }}
-    </main>
-
-    <footer class="foot">
-      <a href="{{ '/feed.xml' | relative_url }}">rss</a> ·
-      <a href="https://github.com/{{ site.github_org }}">github</a> ·
-      <a href="https://github.com/{{ site.github_org }}/{{ site.github_org }}.github.io">source</a>
-      <p class="fine">everything here is for learning and authorized testing only.</p>
-    </footer>
-  </div>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; {{ site.time | date: "%Y" }} {{ site.title }}</span>
+      <span><a href="{{ '/feed.xml' | relative_url }}">RSS</a> &middot; <a href="https://github.com/{{ site.github_user }}">GitHub</a></span>
+    </div>
+  </footer>
 </body>
 </html>

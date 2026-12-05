@@ -1,39 +1,27 @@
 # timkcyber.github.io
 
-my notebook: ctf writeups, research, cve hunting. live at https://timkcyber.github.io
+Security research, CTF writeups and vulnerability disclosures. Live at https://timkcyber.github.io
 
-## writing a new entry
+## New post
 
-1. copy a template from `_templates/` into `_posts/` and name it `YYYY-MM-DD-some-slug.md`
-   - `ctf-writeup.md`: shows up under **ctf**
-   - `research.md`: shows up under **research**
-   - `cve.md`: shows up under **cves**
-2. write it in markdown. put images in `assets/img/` and use `![alt](/assets/img/file.png)`
-3. `git add . && git commit -m "new post" && git push`. GitHub rebuilds the site in about a minute
+1. Copy a template from `_templates/` into `_posts/` as `YYYY-MM-DD-slug.md`:
+   - `ctf-writeup.md` → CTF Writeups
+   - `research.md` → Research
+   - `cve.md` → CVEs
+2. Write in Markdown. Images go in `assets/img/`: `![description](/assets/img/file.png)`
+3. Commit and push. GitHub rebuilds the site in about a minute.
 
-## other things to edit
+Tags in a post's front matter are indexed on the Archive page. Add `last_modified_at: YYYY-MM-DD` to a post to show an "Updated" date. Remove the `* TOC {:toc}` lines from short posts that don't need a table of contents.
 
-- **sticky note on the home page**: `currently:` in `_config.yml`
-- **cve scoreboard**: `_data/cves.yml` (example in the comments)
-- **nav tabs**: `_data/tabs.yml`
-- **colors and fonts**: `assets/css/notebook.css` (dark mode colors are in the `prefers-color-scheme: dark` block)
+## Other files
 
-## styling cheat sheet
+- `_data/cves.yml`: CVE table on the CVEs page
+- `_data/nav.yml`: navigation links
+- `assets/css/main.css`: colors and typography (variables at the top)
 
-- `> text` blockquotes become yellow sticky notes
-- fenced code blocks get taped onto the page
-- `inline code` gets highlighter-pen yellow
-- `---` draws a cut-here line
-
-## preview locally (optional)
+## Local preview
 
 ```sh
-sudo apt install ruby-dev build-essential
-bundle config set --local path vendor/bundle
-bundle install
-bundle exec jekyll serve   # http://localhost:4000
+gem install --user-install jekyll jekyll-feed jekyll-seo-tag jekyll-sitemap kramdown-parser-gfm webrick
+jekyll serve   # http://localhost:4000
 ```
-
-## credits
-
-fallback font: [Comic Neue](https://github.com/crozynski/comicneue), SIL Open Font License.

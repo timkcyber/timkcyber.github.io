@@ -1,0 +1,30 @@
+---
+layout: default
+title: Archive
+permalink: /archive/
+---
+<h1>Archive</h1>
+
+{%- if site.posts.size > 0 %}
+<h2 class="list-heading">By year</h2>
+{%- assign by_year = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+{%- for y in by_year %}
+<h3 class="year" id="y{{ y.name }}">{{ y.name }}</h3>
+{% include post-list.html posts=y.items show_category=true %}
+{%- endfor %}
+
+{%- if site.tags.size > 0 %}
+<h2 class="list-heading">By tag</h2>
+<p class="tag-index">
+  {%- assign tags = site.tags | sort -%}
+  {%- for t in tags %}<a href="#{{ t[0] | slugify }}">{{ t[0] }}</a> <span class="count">({{ t[1].size }})</span>{% unless forloop.last %} &middot; {% endunless %}{% endfor -%}
+</p>
+{%- for t in tags %}
+<h3 class="year" id="{{ t[0] | slugify }}">{{ t[0] }}</h3>
+{%- assign tag_posts = t[1] %}
+{% include post-list.html posts=tag_posts show_category=true %}
+{%- endfor %}
+{%- endif %}
+{%- else %}
+<p class="empty">No posts yet.</p>
+{%- endif %}

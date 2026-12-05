@@ -1,0 +1,13 @@
+- name: Writeups
+  url: /ctf/
+  section: ctf
+- name: Research
+  url: /research/
+  section: research
+- name: CVEs
+  url: /cves/
+  section: cve
+- name: Archive
+  url: /archive/
+- name: About
+  url: /about/

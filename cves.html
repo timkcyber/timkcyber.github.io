@@ -1,31 +1,31 @@
 ---
 layout: default
-title: cves
+title: CVEs
 permalink: /cves/
 ---
-<h1 class="page-title">cves</h1>
-<p class="lede">vulnerabilities i've found and reported. everything here went through coordinated disclosure, and details are only published once a fix is out or the deadline has passed.</p>
+<h1>CVEs</h1>
+<p class="lede">Vulnerabilities identified and reported through coordinated disclosure. Technical details are published only after a fix is available or the disclosure deadline has passed.</p>
 
 {%- if site.data.cves.first %}
 <div class="table-wrap">
-<table class="cve-table">
-  <thead><tr><th>id</th><th>product</th><th>type</th><th>cvss</th><th>status</th></tr></thead>
+<table>
+  <thead><tr><th>ID</th><th>Product</th><th>Type</th><th>CVSS</th><th>Status</th></tr></thead>
   <tbody>
   {%- for c in site.data.cves %}
     <tr>
       <td class="mono">{% if c.writeup %}<a href="{{ c.writeup | relative_url }}">{{ c.id }}</a>{% elsif c.advisory %}<a href="{{ c.advisory }}">{{ c.id }}</a>{% else %}{{ c.id }}{% endif %}</td>
       <td>{{ c.product }}</td>
       <td>{{ c.type }}</td>
-      <td class="mono">{{ c.cvss | default: "-" }}</td>
-      <td><span class="stamp stamp-{{ c.status | slugify }}">{{ c.status }}</span></td>
+      <td class="mono">{{ c.cvss | default: "&mdash;" }}</td>
+      <td>{{ c.status | capitalize }}</td>
     </tr>
   {%- endfor %}
   </tbody>
 </table>
 </div>
 {%- else %}
-<p class="empty">scoreboard: 0. the hunt continues.</p>
+<p class="empty">No disclosures published yet.</p>
 {%- endif %}
 
-<h2 class="section">writeups</h2>
-{% include post-list.html posts=site.categories.cve empty="no cve writeups published yet." %}
+<h2 class="list-heading">Writeups</h2>
+{% include post-list.html posts=site.categories.cve %}

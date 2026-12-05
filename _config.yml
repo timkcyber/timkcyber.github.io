@@ -1,13 +1,9 @@
 title: timkcyber
-tagline: notes from poking at things until they break
-description: security research, ctf writeups and cve hunting.
+description: Security research, CTF writeups and vulnerability disclosures.
 url: "https://timkcyber.github.io"
 baseurl: ""
 author: tim
 lang: en
-
-# shows on the sticky note on the home page. edit whenever.
-currently: setting up this notebook
 
 github_org: timkcyber
 github_user: 0xsaturnCS
@@ -17,6 +13,12 @@ markdown: kramdown
 kramdown:
   input: GFM
   syntax_highlighter: rouge
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "", type: pages }
+    values: { layout: page }
 
 plugins:
   - jekyll-feed

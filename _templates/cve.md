@@ -1,29 +1,36 @@
 ---
-title: "CVE-YYYY-NNNNN: vuln type in product"
+title: "CVE-YYYY-NNNNN: vulnerability type in product"
 categories: cve
 tags: [web]
 cve:
   id: CVE-YYYY-NNNNN
   product: product-name
   affected: "< 1.2.3"
-  type: auth bypass
+  type: authentication bypass
   cvss: 8.1
   status: fixed in 1.2.3
 ---
 
-## summary
+One-paragraph summary of the issue and its impact.
 
-## root cause
+* TOC
+{:toc}
 
-## proof of concept
+## Summary
 
-## timeline
+## Root cause
 
-| date | event |
+## Proof of concept
+
+## Remediation
+
+## Disclosure timeline
+
+| Date | Event |
 |------|-------|
-| YYYY-MM-DD | reported to vendor |
-| YYYY-MM-DD | cve assigned |
-| YYYY-MM-DD | fix released |
-| YYYY-MM-DD | this writeup |
+| YYYY-MM-DD | Reported to vendor |
+| YYYY-MM-DD | CVE assigned |
+| YYYY-MM-DD | Fix released |
+| YYYY-MM-DD | Public disclosure |
 
-## references
+## References
