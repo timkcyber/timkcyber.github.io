@@ -41,7 +41,7 @@ A batch size of 500 trades speed for stability. The default of 1500 balances bot
 
 The target is a Linux host running nginx 1.24.0 on port 80, serving a website titled "Sysadmins - System Administration Services." FTP is exposed on port 21 via vsftpd 3.0.5 with anonymous login enabled, revealing a `data_breach_notification.txt` file in the root directory. SSH is available on port 22 running OpenSSH 9.6p1 (Ubuntu).
 
-<!-- screenshot: Pasted image 20260906225711.png (rustscan / nmap results) -->
+![rustscan and nmap results](/assets/img/hacksmarter-sysadmins/01.png)
 
 A UDP scan also reveals SNMPv3. Unlike SNMPv1 and SNMPv2c, which rely on easily guessable community strings, SNMPv3 uses a **user-based security model** that requires valid credentials, including a username and authentication passphrase. This is a dead end for now, but we may find credentials later.
 
@@ -49,7 +49,7 @@ A UDP scan also reveals SNMPv3. Unlike SNMPv1 and SNMPv2c, which rely on easily 
 udpz 10.1.71.170
 ```
 
-<!-- screenshot: Pasted image 20260906225729.png (udpz results) -->
+![udpz UDP scan results](/assets/img/hacksmarter-sysadmins/02.png)
 
 ## FTP
 
@@ -59,11 +59,11 @@ We log in to FTP anonymously and retrieve `data_breach_notification.txt`.
 ftp 10.1.71.170
 ```
 
-<!-- screenshot: Pasted image 20260906225758.png (ftp session) -->
+![anonymous FTP session](/assets/img/hacksmarter-sysadmins/03.png)
 
 The notice concerns a recent breach and urges employees to compare their credentials against those in a Pastebin list. This is an ideal wordlist for credential spraying later, so we save it.
 
-<!-- screenshot: Pasted image 20260906225803.png (breach notification contents) -->
+![data breach notification contents](/assets/img/hacksmarter-sysadmins/04.png)
 
 ```
 curl https://pastebin.com/raw/mqPMU1cF -o passwords.txt
@@ -77,11 +77,11 @@ Next, we browse the website manually. It appears to be a static page.
 http://10.1.71.170/
 ```
 
-<!-- screenshot: Pasted image 20260906225826.png (website) -->
+![Sysadmins website](/assets/img/hacksmarter-sysadmins/05.png)
 
 We take note of the email address on the page, and add `sysadmins.hsm` to `/etc/hosts`.
 
-<!-- screenshot: Pasted image 20260906225834.png (email address) -->
+![email address on the site](/assets/img/hacksmarter-sysadmins/06.png)
 
 Directory brute-forcing with Feroxbuster finds a team page:
 
@@ -93,7 +93,7 @@ feroxbuster -w /usr/share/wordlists/seclists/Discovery/Web-Content/directory-lis
 http://sysadmins.hsm/team
 ```
 
-<!-- screenshot: Pasted image 20260906225903.png (team page) -->
+![team page](/assets/img/hacksmarter-sysadmins/07.png)
 
 We save the team members' names as usernames for a password spray:
 
@@ -113,7 +113,7 @@ legba snmp3 --target 10.1.71.170 --username ../users.txt --password ../passwords
 
 Combining the usernames from the team page with the passwords from the breach notification, we find valid SNMPv3 credentials for waserby.
 
-<!-- screenshot: Pasted image 20260906230032.png (legba hit) -->
+![Legba identifies valid SNMPv3 credentials](/assets/img/hacksmarter-sysadmins/08.png)
 
 ## SSH access as helena
 
@@ -123,11 +123,11 @@ Using the discovered credentials, we enumerate the SNMP service with snmpwalk:
 snmpwalk -v3 -u waserby -A REDACTED 10.1.71.170 -l authNoPriv
 ```
 
-<!-- screenshot: Pasted image 20260906230109.png (snmpwalk output) -->
+![snmpwalk output](/assets/img/hacksmarter-sysadmins/09.png)
 
 The SNMP data contains the password helena uses to log in via SSH.
 
-<!-- screenshot: Pasted image 20260906230118.png (helena's password in snmp data) -->
+![helena's SSH password in the SNMP data](/assets/img/hacksmarter-sysadmins/10.png)
 
 We authenticate as helena over SSH and find the user flag at `/home/helena/user.txt`.
 
@@ -135,7 +135,7 @@ We authenticate as helena over SSH and find the user flag at `/home/helena/user.
 ssh helena@sysadmins.hsm
 ```
 
-<!-- screenshot: Pasted image 20260906230149.png (ssh session and user flag) -->
+![SSH session and user flag](/assets/img/hacksmarter-sysadmins/11.png)
 
 ## Privilege escalation to root
 
@@ -145,7 +145,7 @@ Initial enumeration, both manual and with linpeas, does not yield any immediate 
 sudo --version
 ```
 
-<!-- screenshot: Pasted image 20260906231032.png (sudo version) -->
+![sudo version](/assets/img/hacksmarter-sysadmins/12.png)
 
 The installed sudo 1.9.16p2 is within the vulnerable range for CVE-2025-32463, which affects versions 1.9.14 through 1.9.17 and was patched in 1.9.17p1.
 
@@ -153,7 +153,7 @@ CVE-2025-32463 is a local privilege escalation vulnerability in sudo that lets a
 
 Using a public PoC for CVE-2025-32463, we become root and find the root flag at `/root/root.txt`.
 
-<!-- screenshot: Pasted image 20260906231038.png (root shell) -->
+![root shell and root flag](/assets/img/hacksmarter-sysadmins/13.png)
 
 ## References
 
