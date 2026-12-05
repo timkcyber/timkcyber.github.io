@@ -1,0 +1,10 @@
+# your cve scoreboard. add one block per finding (newest first).
+# status: reported | assigned | published | fixed | wontfix
+#
+# - id: CVE-2027-00000          # or "pending" until assigned
+#   product: some-product
+#   type: auth bypass
+#   cvss: 8.1
+#   status: published
+#   writeup: /cve/2027/some-post-slug/   # optional link to your post
+#   advisory: https://example.com/advisory  # optional

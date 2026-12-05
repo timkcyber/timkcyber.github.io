@@ -1,0 +1,33 @@
+title: timkcyber
+tagline: notes from poking at things until they break
+description: security research, ctf writeups and cve hunting.
+url: "https://timkcyber.github.io"
+baseurl: ""
+author: tim
+lang: en
+
+# shows on the sticky note on the home page. edit whenever.
+currently: setting up this notebook
+
+github_org: timkcyber
+github_user: 0xsaturnCS
+
+permalink: /:categories/:year/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - .jekyll-cache
+  - node_modules

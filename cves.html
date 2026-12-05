@@ -1,0 +1,31 @@
+---
+layout: default
+title: cves
+permalink: /cves/
+---
+<h1 class="page-title">cves</h1>
+<p class="lede">vulnerabilities i've found and reported. everything here went through coordinated disclosure, and details are only published once a fix is out or the deadline has passed.</p>
+
+{%- if site.data.cves.first %}
+<div class="table-wrap">
+<table class="cve-table">
+  <thead><tr><th>id</th><th>product</th><th>type</th><th>cvss</th><th>status</th></tr></thead>
+  <tbody>
+  {%- for c in site.data.cves %}
+    <tr>
+      <td class="mono">{% if c.writeup %}<a href="{{ c.writeup | relative_url }}">{{ c.id }}</a>{% elsif c.advisory %}<a href="{{ c.advisory }}">{{ c.id }}</a>{% else %}{{ c.id }}{% endif %}</td>
+      <td>{{ c.product }}</td>
+      <td>{{ c.type }}</td>
+      <td class="mono">{{ c.cvss | default: "-" }}</td>
+      <td><span class="stamp stamp-{{ c.status | slugify }}">{{ c.status }}</span></td>
+    </tr>
+  {%- endfor %}
+  </tbody>
+</table>
+</div>
+{%- else %}
+<p class="empty">scoreboard: 0. the hunt continues.</p>
+{%- endif %}
+
+<h2 class="section">writeups</h2>
+{% include post-list.html posts=site.categories.cve empty="no cve writeups published yet." %}

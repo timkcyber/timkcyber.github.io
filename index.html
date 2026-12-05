@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<aside class="sticky currently"><strong>currently:</strong> {{ site.currently }}</aside>
+
+<p class="hello">
+  hi, i'm tim. this is my notebook: ctf writeups, vulnerability research,
+  and the occasional cve. most of it is me poking at things until they do
+  something they shouldn't, then writing down how.
+</p>
+
+<h2 class="section">latest entries</h2>
+{% include post-list.html posts=site.posts empty="the notebook is empty. first entry coming soon." %}

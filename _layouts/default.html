@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  {% seo %}
+  {% feed_meta %}
+  <link rel="icon" href="{{ '/assets/saturn.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/css/notebook.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip" href="#main">skip to content</a>
+  <div class="page">
+    <nav class="tabs" aria-label="sections">
+      {%- for t in site.data.tabs -%}
+        {%- assign active = false -%}
+        {%- if page.url == t.url -%}{%- assign active = true -%}{%- endif -%}
+        {%- if t.section and page.categories contains t.section -%}{%- assign active = true -%}{%- endif -%}
+        <a href="{{ t.url | relative_url }}" style="--c: var(--tab-{{ t.color }})"{% if active %} aria-current="page"{% endif %}>{{ t.name }}</a>
+      {%- endfor -%}
+    </nav>
+
+    <header class="masthead">
+      <a class="brand" href="{{ '/' | relative_url }}">{% include saturn.svg %}<span>{{ site.title }}</span></a>
+      <p class="tagline">{{ site.tagline }}</p>
+    </header>
+
+    <main id="main">
+      {{ content }}
+    </main>
+
+    <footer class="foot">
+      <a href="{{ '/feed.xml' | relative_url }}">rss</a> ·
+      <a href="https://github.com/{{ site.github_org }}">github</a> ·
+      <a href="https://github.com/{{ site.github_org }}/{{ site.github_org }}.github.io">source</a>
+      <p class="fine">everything here is for learning and authorized testing only.</p>
+    </footer>
+  </div>
+</body>
+</html>
